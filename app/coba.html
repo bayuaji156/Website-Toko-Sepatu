@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stride Kicks</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #ff6f61;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 5px solid #ff4d44;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    nav {
+      display: flex;
+      align-items: center;   /* semua item sejajar tengah */
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+      color: #ffed00;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .search-bar input {
+      padding: 8px 10px;
+      width: 180px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      height: 36px;         /* kasih tinggi fix biar sejajar */
+      box-sizing: border-box;
+    }
+    .search-bar button {
+      padding: 8px 12px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+    .search-bar button:hover {
+      background-color: #ff4d44;
+    }
+    .main-content {
+      padding: 20px;
+    }
+    .section-title {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #ff6f61;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+    }
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 30%;
+      padding: 15px;
+      box-sizing: border-box;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px); 
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 18px;
+      color: #ff6f61;
+      margin: 10px 0 5px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    footer {
+      background-color: #ff6f61;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      margin-top: 20px;
+    }
+    footer p {
+      margin: 0;
+    }
+    footer ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    footer ul li {
+      margin: 5px 0;
+    }
+    /* Form Styles */
+    .form-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+    .form-container h2 {
+      text-align: center;
+      color: #ff6f61;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ff4d44;
+    }
+    .message {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border: 1px solid #c3e6cb;
+      margin-bottom: 15px;
+      border-radius: 5px;
+    }
+    
+#wishlistFloat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff6f61;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.2s ease;
+}
+#wishlistFloat:hover {
+  transform: scale(1.1);
+  background: #ff4d44;
+}
+#wishlistCount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  color: #ff6f61;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Wishlist Modal */
+#wishlistModal {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: white;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  padding: 15px;
+  z-index: 999;
+}
+.wishlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 5px;
+  border-bottom: 1px solid #ddd;
+}
+.wishlist-item span {
+  font-size: 14px;
+  color: #333;
+}
+.remove-btn {
+  background: none;
+  border: none;
+  color: #ff4d44; 
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 1; 
+  transition: transform 0.2s ease;
+}
+
+.remove-btn:hover {
+  color: #d4c7c6; 
+  transform: scale(0.8); 
+  text-decoration: none; 
+}
+
+#cartFloat {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background: #007bff;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.2s ease;
+  }
+  #cartFloat:hover {
+    transform: scale(1.1);
+    background: #0056b3;
+  }
+  #cartCount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    color: #007bff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  /* Cart Modal */
+  #cartModal {
+    display: none;
+    position: fixed;
+    bottom: 150px;
+    right: 20px;
+    background: white;
+    width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    padding: 15px;
+    z-index: 999;
+  }
+  .button-container {
+  display: flex;
+  gap: 10px; /* kasih jarak antar tombol */
+  margin-top: 10px;
+}
+
+.button-container button {
+  flex: 1;
+  background-color: #ff6f61;
+  border: none;
+  color: white;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.button-container button:hover {
+  background-color: #ff4d44;
+}
+
+.user-menu {
+  position: relative;
+  display: flex;         /* pakai flex */
+  align-items: center;   /* sejajarkan vertikal tengah */
+  margin-left: 5px;
+  }
+
+.user-icon {
+  font-size: 22px;       /* agak besar biar proporsional */
+  cursor: pointer;
+  color: white;
+  display: flex;         /* biar benar2 center */
+  align-items: center;
+  justify-content: center;
+
+  }
+  .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;   /* ⬅️ taruh tepat di bawah icon */
+  right: 0;
+  background: #fff;
+  min-width: 160px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  z-index: 10;
+  }
+  .dropdown p {
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+  color: #333;      /* Tambahan → warna teks */
+  font-weight: bold; /* opsional, biar lebih jelas */
+  }
+  .dropdown button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #ff6f61;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 0 8px 8px;
+  }
+  .dropdown button:hover {
+    background: #ff4d44;
+  }
+  .user-menu.show .dropdown {
+    display: block;
+  }
+  .left-section {
+  display: flex;
+  align-items: center; /* sejajarkan vertikal tengah */
+  gap: 20px;           /* jarak antara search bar dan menu */
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    
+    <h1>Stride Kicks</h1>
+    <nav>
+  <div class="left-section">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Cari nama sepatu..." onkeydown="checkEnter(event)">
+    </div>
+    <a href="#home">Beranda</a>
+    <a href="#products">Produk</a>
+    <a href="#about">Tentang Kami</a>
+    <a href="#contact">Kontak</a>
+  </div>
+
+  <div class="user-menu" id="userMenu">
+    <span class="user-icon" onclick="toggleUserMenu()">👤</span>
+    <div class="dropdown" id="dropdownMenu">
+      <p id="usernameDisplay">Guest</p>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+  </header>
+
+  
+
+ <!-- Main Content -->
+<div class="main-content">
+  <!-- Section 1: Featured Shoes -->
+  <section id="home">
+    <h2 class="section-title">Rekomendasi Untukmu</h2>
+    <p>Temukan koleksi sepatu terbaru kami yang dirancang untuk kenyamanan dan gaya hidup aktif Anda.</p>
+    <div class="card-container">
+      <div class="card">
+  <img src="D:\gmbr\NIKE+LUNAR+ROAM.png" alt="Nike Lunar Roam">
+  <h3>Nike Lunar Roam</h3>
+  <p>Harga: Rp 1,668,000</p>
+  <p>Sepatu Nike dengan teknologi Lunarlon yang memberikan kenyamanan maksimal untuk berbagai aktivitas.</p>
+    <!-- Tombol dibungkus div -->
+    <div class="button-container">
+      <button onclick="addToWishlist('Nike Lunar Roam')">❤️</button>
+      <button onclick="addToCart('Nike Lunar Roam','Rp 1,668,000')">Add to Cart</button>
+    </div>
+  </div>
+
+
+<div class="card">
+  <img src="D:\gmbr\ACG+MOC+PRM.jpeg" alt="Nike ACG Moc Premium">
+  <h3>Nike ACG Moc Premium</h3>
+  <p>Harga: Rp 1,078,000</p>
+  <p>Sepatu Nike ACG dengan desain moccasin dan bahan premium, ideal untuk petualangan outdoor.</p>
+  <div class="button-container">
+      <button onclick="addToWishlist('Nike ACG Moc Premium')">❤️</button>
+      <button onclick="addToCart('Nike ACG Moc Premium','Rp 1,078,000')">Add to Cart</button>
+    </div>
+  </div>
+
+<div class="card">
+  <img src="D:\gmbr\W+PEGASUS+PLUS.png" alt="Nike Pegasus Plus">
+  <h3>Nike Pegasus Plus</h3>
+  <p>Harga: Rp 2,849,000</p>
+  <p>Sepatu Nike Pegasus dengan teknologi React untuk kenyamanan sepanjang hari.</p>
+  <div class="button-container">
+      <button onclick="addToWishlist('Nike Pegasus Plus')">❤️</button>
+      <button onclick="addToCart('Nike Pegasus Plus','Rp 2,849,000')">Add to Cart</button>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </section>
+
+<!-- Section 2: Produk Unggulan -->
+ <div class="main-content">
+<section id="products">
+  <h2 class="section-title">Produk Unggulan</h2>
+  <div class="card-container">
+    <div class="card">
+      <img src="D:\gmbr\air-max-sndr-canyon-gold-and-deep-ocean-hj8080-700-release-date.jpg" alt="Nike Air Max SNDR">
+      <h3>Nike Air Max SNDR</h3>
+      <p>Harga: Rp 2,500,000</p>
+      <p>Sepatu Nike Air Max dengan teknologi Air Sole, memberikan kenyamanan maksimal dan desain yang stylish untuk sehari-hari.</p>
+      <div class="button-container">
+        <button onclick="addToWishlist('Nike Air Max SNDR')">❤️</button>
+        <button onclick="addToCart('Nike Air Max SNDR','Rp 2,500,000')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="D:\gmbr\NIKE+INFINITYRN+4+FP.png" alt="Nike InfinityRN 4 Blueprint">
+      <h3>Nike InfinityRN 4</h3>
+      <p>Harga: Rp 2,300,000</p>
+      <p>Sepatu lari Nike InfinityRN dengan teknologi Flyknit dan Nike React untuk kenyamanan dan performa terbaik di setiap langkah.</p>
+      <div class="button-container">
+        <button onclick="addToWishlist('Nike InfinityRN 4')">❤️</button>
+        <button onclick="addToCart('Nike InfinityRN 4','Rp 2,300,000')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="D:\gmbr\BLAZER+PHANTOM+LOW.png" alt="Nike Blazer Phantom Low">
+      <h3>Nike Blazer Phantom Low</h3>
+      <p>Harga: Rp 1,950,000</p>
+      <p>Sepatu Nike Blazer Low dengan desain klasik, nyaman dipakai untuk gaya kasual maupun aktivitas sehari-hari.</p>
+      <div class="button-container">
+        <button onclick="addToWishlist('Nike Blazer Phantom')">❤️</button>
+        <button onclick="addToCart('Nike Blazer Phantom','Rp 1,950,000')">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Section 3: Formulir Pesanan -->
+<section id="order-form" style="margin-top: 30px;">
+  <div class="form-container">
+    <h2>Formulir Pesanan</h2>
+    <form id="orderForm" action="db.php" method="POST">
+      <label for="customerName">Nama Pelanggan:</label>
+      <input type="text" id="customerName" name="customerName" placeholder="Masukkan nama Anda" required>
+
+      <label for="phoneNumber">Nomor Telepon:</label>
+      <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Masukkan nomor telepon Anda" required>
+
+      <!-- New Email Field -->
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+
+      <label for="shoeSelect">Pilih Sepatu:</label>
+      <select id="shoeSelect" name="shoeSelect" required>
+        <option value="">-- Pilih Sepatu --</option>
+        <option value="Nike Air Max SNDR">Nike Air Max SNDR - Rp 2,500,000</option>
+        <option value="Nike InfinityRN 4">Nike InfinityRN 4 - Rp 2,300,000</option>
+        <option value="Nike Blazer Phantom Low">Nike Blazer Phantom Low - Rp 1,950,000</option>
+
+        <!-- Additional Sepatu Untukmu Options -->
+        <option value="Nike Lunar Roam">Nike Lunar Roam - Rp 1,668,000</option>
+        <option value="Nike ACG Moc Premium">Nike ACG Moc Premium - Rp 1,078,000</option>
+        <option value="Nike Pegasus Plus">Nike Pegasus Plus - Rp 2,849,000</option>
+      </select>
+
+      <label for="shoeSize">Ukuran Sepatu:</label>
+      <select id="shoeSize" name="shoeSize" required>
+        <option value="">-- Pilih Ukuran --</option>
+        <option value="40">40</option>
+        <option value="41">41</option>
+        <option value="42">42</option>
+        <option value="43">43</option>
+        <option value="44">44</option>
+      </select>
+
+      <label for="deliveryAddress">Alamat Pengiriman:</label>
+      <textarea id="deliveryAddress" name="deliveryAddress" placeholder="Masukkan alamat pengiriman Anda" required></textarea>
+
+      <button type="submit">Kirim Pesanan</button>
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="message" style="display: none;">
+      Pesanan Anda telah berhasil dikirim!
+    </div>
+  </div>
+</section>
+
+
+  <!-- Section 4: Tentang Kami -->
+  <section id="about">
+    <h2 class="section-title">Tentang Kami</h2>
+    <div class="about-text" style="flex: 1 1 45%; text-align: justify; padding: 20px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+      <p>Stride Kicks adalah brand sepatu yang berfokus pada kenyamanan dan gaya hidup aktif. Kami memahami pentingnya memiliki sepatu yang tidak hanya nyaman, tetapi juga mendukung aktivitas sehari-hari Anda. Dengan koleksi sepatu yang dirancang dengan teknologi terbaru dan bahan berkualitas tinggi, Stride Kicks hadir untuk memberikan pengalaman terbaik dalam setiap langkah.</p>
+      <p>Sejak didirikan, Stride Kicks telah berkomitmen untuk menyediakan sepatu yang tidak hanya stylish, tetapi juga dapat digunakan dalam berbagai aktivitas. Kami bekerja sama dengan brand ternama seperti Nike untuk memastikan produk yang kami tawarkan selalu up-to-date dengan tren dan kebutuhan pasar. Kami percaya bahwa setiap langkah yang Anda ambil harus membawa kenyamanan dan kepercayaan diri.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" style="background-color: #333; color: #fff; padding: 20px 0; border-radius: 10px; text-align: center;">
+    <div class="footer-container" style="max-width: 1200px; margin: 0 auto;">
+      <h3 style="margin-bottom: 10px;">Kontak Kami</h3>
+      <p>Stride Kicks - Toko Sepatu Terpercaya</p>
+      <p>Email: <a href="mailto:stridekikcs@gmail.com" style="color: #fff; text-decoration: none;">stridekikcs@gmail.com</a></p>
+      <p>Telepon: <a href="tel:+6282264350151" style="color: #fff; text-decoration: none;">082-264-350-151</a></p>
+      <p>Alamat: Sebelahnya Sungai Musi</p>
+      <div style="margin-top: 15px;">
+        <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none;">Facebook</a>
+        <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none;">Instagram</a>
+        <a href="#" style="color: #fff; margin: 0 10px; text-decoration: none;">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Wishlist Button -->
+  <div id="wishlistFloat" onclick="toggleWishlistModal()">
+    ❤️
+    <span id="wishlistCount">0</span>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlistModal"></div>
+
+  <div id="cartFloat" onclick="toggleCartModal()">
+  🛒
+  <span id="cartCount">0</span>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal"></div>
+
+  <script>
+
+    
+    // Form Submission Logic
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Ambil nilai input dari form
+  const customerName = document.getElementById('customerName').value;
+  const phoneNumber = document.getElementById('phoneNumber').value;
+  const email = document.getElementById('email').value;
+  const shoeSelect = document.getElementById('shoeSelect').value;
+  const shoeSize = document.getElementById('shoeSize').value;
+  const deliveryAddress = document.getElementById('deliveryAddress').value;
+
+  // Validasi: cek apakah ada field yang kosong
+  if (!customerName || !phoneNumber || !email || !shoeSelect || !shoeSize || !deliveryAddress) {
+    // Jika ada yang kosong, tampilkan pesan kesalahan
+    document.getElementById('errorMessage').style.display = 'block';
+    document.getElementById('errorMessage').innerText = 'Semua kolom harus diisi!';
+    return; // Tidak lanjutkan ke pengiriman data
+  }
+
+  // Mendapatkan waktu saat ini dalam waktu lokal Jakarta (Asia/Jakarta)
+  const currentDate = new Date();
+  const createdAt = currentDate.toLocaleString('id-ID', { 
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  // Kirim data ke server
+  fetch("http://localhost/DemoModul4/app/index.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      customerName,
+      phoneNumber,
+      email,
+      shoeSelect,
+      shoeSize,
+      deliveryAddress,
+      createdAt,  // Waktu dalam zona waktu Jakarta
+    }),
+  })
+  .then((response) => response.json())
+  .then((data) => {
+    alert(data.message || "Order submitted successfully!");
+    // Reset form setelah pengiriman berhasil
+    document.getElementById('orderForm').reset();
+    document.getElementById('errorMessage').style.display = 'none'; // Menyembunyikan pesan kesalahan
+    document.getElementById('successMessage').style.display = 'block'; // Menampilkan pesan sukses
+  })
+  .catch((error) => console.error("Error:", error));
+});
+
+
+    function checkEnter(event) {
+      if (event.key === "Enter") {
+        searchShoes();
+      }
+    }
+
+    // Fungsi untuk mencari sepatu
+    function searchShoes() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const shoes = document.querySelectorAll('.card');
+      
+      shoes.forEach(shoe => {
+        const shoeName = shoe.querySelector('h3').textContent.toLowerCase();
+        if (shoeName.includes(query)) {
+          shoe.style.display = 'block';
+        } else {
+          shoe.style.display = 'none';
+        }
+      });
+    }
+
+
+  let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+  function addToWishlist(name, price) {
+    const exists = wishlist.some(item => item.name === name);
+    if (exists) {
+      alert(`${name} sudah ada di wishlist!`);
+      return;
+    }
+    wishlist.push({ name, price });
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateWishlistUI();
+  }
+
+  function removeFromWishlist(name) {
+    wishlist = wishlist.filter(item => item.name !== name);
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateWishlistUI();
+  }
+
+  function toggleWishlistModal() {
+    const modal = document.getElementById("wishlistModal");
+    modal.style.display = modal.style.display === "block" ? "none" : "block";
+    renderWishlistItems();
+  }
+
+  function renderWishlistItems() {
+    const modal = document.getElementById("wishlistModal");
+    modal.innerHTML = ""; // kosongkan isi modal
+    if (wishlist.length === 0) {
+      modal.innerHTML = "<p style='text-align:center;color:#777;'>Wishlist kosong</p>";
+      return;
+    }
+
+    wishlist.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "wishlist-item";
+      div.innerHTML = `
+        <span>${item.name}<br><small>${item.price}</small></span>
+        <button class="remove-btn" onclick="removeFromWishlist('${item.name}')">Hapus</button>
+      `;
+      modal.appendChild(div);
+    });
+  }
+
+  function updateWishlistUI() {
+    document.getElementById("wishlistCount").innerText = wishlist.length;
+    renderWishlistItems();
+  }
+
+  // Saat halaman dimuat
+  updateWishlistUI();
+
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function addToCart(name, price) {
+    const exists = cart.find(item => item.name === name);
+    if (exists) {
+      exists.qty += 1;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function removeFromCart(name) {
+    cart = cart.filter(item => item.name !== name);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function changeCartQty(name, delta) {
+    const item = cart.find(item => item.name === name);
+    if (item) {
+      item.qty += delta;
+      if (item.qty <= 0) {
+        removeFromCart(name);
+        return;
+      }
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function toggleCartModal() {
+    const modal = document.getElementById("cartModal");
+    modal.style.display = modal.style.display === "block" ? "none" : "block";
+    renderCartItems();
+  }
+
+  function renderCartItems() {
+    const modal = document.getElementById("cartModal");
+    modal.innerHTML = "";
+    if (cart.length === 0) {
+      modal.innerHTML = "<p style='text-align:center;color:#777;'>Keranjang kosong</p>";
+      return;
+    }
+
+    cart.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "wishlist-item";
+      div.innerHTML = `
+        <span>${item.name}<br><small>${item.price}</small></span>
+        <div>
+          <button class="remove-btn" onclick="changeCartQty('${item.name}', -1)">-</button>
+          <span style="margin: 0 8px;">${item.qty}</span>
+          <button class="remove-btn" onclick="changeCartQty('${item.name}', 1)">+</button>
+          <button class="remove-btn" onclick="removeFromCart('${item.name}')">Hapus</button>
+        </div>
+      `;
+      modal.appendChild(div);
+    });
+
+    const total = cart.reduce((acc, item) => {
+      const angka = parseInt(item.price.replace(/[^\d]/g, ""));
+      return acc + angka * item.qty;
+    }, 0);
+
+    const totalDiv = document.createElement("div");
+    totalDiv.style = "margin-top:10px;font-weight:bold;text-align:right;color:#333;";
+    totalDiv.textContent = "Total: Rp " + total.toLocaleString("id-ID");
+    modal.appendChild(totalDiv);
+
+    // Tombol Checkout
+    const checkoutBtn = document.createElement("button");
+    checkoutBtn.textContent = "Checkout";
+    checkoutBtn.style = `
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    `;
+    checkoutBtn.onclick = checkoutCart;
+    modal.appendChild(checkoutBtn);
+  }
+
+  function checkoutCart() {
+  if (cart.length === 0) {
+    alert("Keranjang Anda kosong!");
+    return;
+  }
+
+  // Simpan data checkout ke localStorage
+  localStorage.setItem("checkoutData", JSON.stringify(cart));
+
+  // Kosongkan keranjang setelah checkout
+  cart = [];
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartUI();
+
+  // Tutup modal keranjang
+  toggleCartModal();
+
+  // Tampilkan alert konfirmasi
+  alert("Checkout berhasil! Data keranjang sudah disimpan.");
+}
+
+  function updateCartUI() {
+    document.getElementById("cartCount").innerText = cart.length;
+    renderCartItems();
+  }
+
+  updateCartUI();
+
+  // Kosongkan keranjang setelah checkout
+cart = [];
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCartUI();
+
+  // Toggle dropdown
+  function toggleUserMenu() {
+    document.getElementById("userMenu").classList.toggle("show");
+  }
+
+  // Tampilkan username dari localStorage
+  window.onload = function() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "login.html"; // kalau belum login, paksa balik
+    } else {
+      document.getElementById("usernameDisplay").textContent = user.username;
+    }
+  };
+
+  // Logout function
+  function logout() {
+    localStorage.removeItem("user");
+    localStorage.removeItem("wishlist");
+    localStorage.removeItem("cart");
+    alert("Anda berhasil logout!");
+    window.location.href = "register.html";
+  }
+    
+  </script>
+</body>
+</html>

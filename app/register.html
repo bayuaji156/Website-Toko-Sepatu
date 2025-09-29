@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth - Stride Kicks</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff; /* putih polos */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .auth-container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 380px;
+      text-align: center;
+      border: 1px solid #eee;
+    }
+    .auth-container h2 {
+      margin-bottom: 8px;
+      color: #ff6f61;
+      font-size: 26px;
+    }
+    .auth-container p {
+      margin-bottom: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafafa;
+    }
+    .input-group span {
+      margin-right: 10px;
+      color: #888;
+      font-size: 16px;
+    }
+    .input-group input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      background: transparent;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ff4d44;
+      transform: translateY(-1px);
+    }
+    .toggle-link {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+    }
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Selamat Datang</h2>
+      <p>Masuk untuk melanjutkan belanja Anda</p>
+      <div class="input-group">
+        <span>👤</span>
+        <input type="text" id="loginUsername" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <span>🔒</span>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+      <button onclick="login()">Login</button>
+      <p class="toggle-link" onclick="showRegister()">Belum punya akun? Registrasi</p>
+      <div id="loginError" class="error"></div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" style="display:none;">
+      <h2>Buat Akun Baru</h2>
+      <p>Gabung dan nikmati kemudahan belanja</p>
+      <div class="input-group">
+        <span>👤</span>
+        <input type="text" id="regUsername" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <span>✉️</span>
+        <input type="email" id="regEmail" placeholder="Email" required>
+      </div>
+      <div class="input-group">
+        <span>🔒</span>
+        <input type="password" id="regPassword" placeholder="Password" required>
+      </div>
+      <button onclick="register()">Daftar</button>
+      <p class="toggle-link" onclick="showLogin()">Sudah punya akun? Login</p>
+      <div id="registerError" class="error"></div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle
+    function showRegister() {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("registerForm").style.display = "block";
+    }
+    function showLogin() {
+      document.getElementById("registerForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+    }
+
+    // Registrasi
+    function register() {
+      const username = document.getElementById("regUsername").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      const error = document.getElementById("registerError");
+
+      if (!username || !email || !password) {
+        error.textContent = "Semua kolom harus diisi!";
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify({ username, email, password }));
+      alert("Registrasi berhasil! Silakan login.");
+      showLogin();
+    }
+
+    // Login
+    function login() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const error = document.getElementById("loginError");
+
+      const user = JSON.parse(localStorage.getItem("user"));
+
+      if (!user) {
+        error.textContent = "Belum ada akun. Silakan registrasi dulu.";
+        return;
+      }
+
+      if (username === user.username && password === user.password) {
+        alert("Login berhasil!");
+        window.location.href = "coba.html"; 
+      } else {
+        error.textContent = "Username atau password salah!";
+      }
+    }
+  </script>
+</body>
+</html>
